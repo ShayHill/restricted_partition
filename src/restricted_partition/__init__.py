@@ -44,16 +44,27 @@ def iter_partition(n: int, max_len: int | None = None) -> Iterator[list[int]]:
 
     ps = [0] * (n + 1)
     if max_len is None or n < max_len:
-        # standard asc
         yield from _accel_asc(ps, 1, n - 1)
         return
 
-    # max_len < n, skip most of the larger partitions
-    ps[: max_len - 1] = [1] * (max_len - 1)
-    ps[max_len - 1] = n - max_len + 1
-    yield ps[:max_len]
-    remaining_partitions = _accel_asc(ps, max_len - 1, n - max_len)
-    yield from (x for x in remaining_partitions if len(x) <= max_len)
+    yield from _restricted_asc(n, max_len)
+
+
+def _restricted_asc(n: int, max_len: int) -> Iterator[list[int]]:
+    """Iterate ascending partitions of n with at most max_len summands."""
+    parts: list[int] = []
+
+    def visit(remaining: int, minimum: int, slots: int) -> Iterator[list[int]]:
+        if slots > 1:
+            for part in range(minimum, remaining // 2 + 1):
+                parts.append(part)
+                yield from visit(remaining - part, part, slots - 1)
+                parts.pop()
+
+        if remaining >= minimum:
+            yield [*parts, remaining]
+
+    yield from visit(n, 1, max_len)
 
 
 def _accel_asc(ps: list[int], k: int, shortage: int) -> Iterator[list[int]]:
