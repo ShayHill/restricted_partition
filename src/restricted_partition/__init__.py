@@ -13,10 +13,9 @@ from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
-    from typing import Union
 
 
-def iter_partition(n: int, max_len: Union[int, None] = None) -> Iterator[list[int]]:
+def iter_partition(n: int, max_len: int | None = None) -> Iterator[list[int]]:
     """Iteratate over partitions of n, optionally limited to max_len.
 
     :param n: integer to partition
@@ -58,7 +57,7 @@ def iter_partition(n: int, max_len: Union[int, None] = None) -> Iterator[list[in
 
 
 def _accel_asc(ps: list[int], k: int, shortage: int) -> Iterator[list[int]]:
-    """The fastest known way to generate integer partitions in Python.
+    """Use the fastest known way to generate integer partitions in Python.
 
     :param ps: list of summands
     :param k: index of largest summand
