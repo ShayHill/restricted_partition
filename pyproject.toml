@@ -1,6 +1,6 @@
 [project]
 name = "restricted-partition"
-version = "0.1.1"
+version = "0.2.0"
 description = "Integer partitions with an optional max length"
 readme = "README.md"
 license-files = ["LICENSE"]
@@ -36,7 +36,7 @@ dev = [
 
 [tool.commitizen]
 name = "cz_conventional_commits"
-version = "0.1.1"
+version = "0.2.0"
 tag_format = "$version"
 major-version-zero = true
 version_files = ["pyproject.toml:^version"]
